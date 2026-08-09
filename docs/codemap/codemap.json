@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-08-08T11:55:00Z",
-  "generated_from_commit": "f063bfe53ca7bd9ff0e0028ec852d787b91beac9",
+  "generated_at": "2026-08-09T12:56:45Z",
+  "generated_from_commit": "b438a6e8eedbf83e89815fa3a41544908af3c2a8",
   "scope": [
     "."
   ],
@@ -37,7 +37,8 @@
       "type": "module",
       "boundary": "Animationconfig",
       "entrypoints": [
-        "animationConfig.ts:PreviewAnimationType"
+        "animationConfig.ts:PreviewAnimationType",
+        "animationConfig.ts:getViewFromHash"
       ],
       "tests": [
         "animationConfig.test.ts"
@@ -212,7 +213,8 @@
       ],
       "tests": [
         "hooks/useDraggable.test.tsx",
-        "hooks/useHistory.test.tsx"
+        "hooks/useHistory.test.tsx",
+        "hooks/useMasterProgressAnimation.test.tsx"
       ],
       "constraints": [
         "This baseline uses tracked source and explicit dependency references only."
@@ -234,7 +236,7 @@
       "type": "module",
       "boundary": "Index",
       "entrypoints": [
-        "index.css:@import \"tailwindcss\";"
+        "index.css:@import 'tailwindcss';"
       ],
       "tests": [],
       "constraints": [
@@ -245,7 +247,7 @@
         "locations": [
           {
             "path": "index.css",
-            "symbol": "@import \"tailwindcss\";"
+            "symbol": "@import 'tailwindcss';"
           }
         ]
       }
@@ -303,7 +305,11 @@
       "type": "service",
       "boundary": "Scripts",
       "entrypoints": [
-        "scripts/collect-metrics.mjs:root"
+        "scripts/clean.mjs:generatedPaths",
+        "scripts/collect-metrics.mjs:root",
+        "scripts/run-with-log.mjs:commandEntrypoints",
+        "scripts/ui-smoke.mjs:views",
+        "scripts/verify.mjs:checks"
       ],
       "tests": [],
       "constraints": [
@@ -315,6 +321,10 @@
           {
             "path": "scripts/collect-metrics.mjs",
             "symbol": "root"
+          },
+          {
+            "path": "scripts/ui-smoke.mjs",
+            "symbol": "views"
           }
         ]
       }
@@ -428,7 +438,7 @@
       "type": "module",
       "boundary": "Vitest.Setup",
       "entrypoints": [
-        "vitest.setup.ts:import \"@testing-library/jest-dom/vitest\";"
+        "vitest.setup.ts:import '@testing-library/jest-dom/vitest';"
       ],
       "tests": [],
       "constraints": [
@@ -439,7 +449,7 @@
         "locations": [
           {
             "path": "vitest.setup.ts",
-            "symbol": "import \"@testing-library/jest-dom/vitest\";"
+            "symbol": "import '@testing-library/jest-dom/vitest';"
           }
         ]
       }

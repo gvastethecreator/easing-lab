@@ -13,17 +13,19 @@ Estado: **listo para desarrollo**. El gestor de paquetes vigente es pnpm y el á
 - Previews de mover, escalar, rotar y stagger; Three.js añade un canvas WebGL.
 - Play/pausa global, tema claro/oscuro y selección de acento.
 - Navegación de escritorio por tabs y menú compacto en pantallas pequeñas.
+- Enlaces compartibles a cada laboratorio: `#cubic`, `#gsap`, `#motion`, `#animejs` y `#three`.
 - Respeto por `prefers-reduced-motion` y controles con nombres accesibles.
+- Pausa automática de drivers cuando la pestaña queda oculta.
 
 ## Stack
 
 - pnpm 11.20.0 como gestor de paquetes sobre Node.js.
 - React 19.2.8 y TypeScript 7.0.2.
-- Vite+ 0.2.6, Vite 8.2.0 y Rolldown.
+- Vite+ 0.2.8, Vite 8.2.1 y Rolldown.
 - Tailwind CSS 4.3.3 con tokens semánticos en `index.css`.
 - OXC, a través de Vite+, para lint y formato.
 - Vitest 4.1.10, Testing Library y happy-dom.
-- GSAP 3.15.0, Motion 12.43.0, Anime.js 4.5.0 y Three.js 0.185.1.
+- GSAP 3.15.0, Motion 13.0.0, Anime.js 4.5.0 y Three.js 0.185.1.
 
 ## Inicio rápido
 
@@ -38,8 +40,8 @@ Abre `http://localhost:3000`. El proyecto no necesita secretos ni variables de e
 
 ## Tareas
 
-| Comando                | Uso                           | Log                               |
-| ---------------------- | ----------------------------- | --------------------------------- |
+| Comando                 | Uso                           | Log                               |
+| ----------------------- | ----------------------------- | --------------------------------- |
 | `pnpm run dev`          | Servidor local                | `logs/dev.log`                    |
 | `pnpm run build`        | Build de producción           | `logs/build.log`                  |
 | `pnpm run preview`      | Sirve `dist/`                 | `logs/preview.log`                |
@@ -49,9 +51,12 @@ Abre `http://localhost:3000`. El proyecto no necesita secretos ni variables de e
 | `pnpm run typecheck`    | Comprueba TypeScript          | `logs/typecheck.log`              |
 | `pnpm run test`         | Suite Vitest                  | `logs/test.log`                   |
 | `pnpm run coverage`     | Cobertura V8                  | `logs/coverage.log`               |
-| `pnpm run deps`         | Dependencias desfasadas       | `logs/deps.log`                   |
+| `pnpm run deps`         | Dependencias desfasadas       | Salida de pnpm                    |
+| `pnpm run deps:audit`   | Auditoría de seguridad        | Salida de pnpm                    |
 | `pnpm run unused`       | Código y dependencias sin uso | `logs/unused.log`                 |
 | `pnpm run metrics`      | Presupuestos del bundle       | `logs/metrics.log`                |
+| `pnpm run smoke:ui`     | Cinco vistas en desktop/móvil | `.scratch/research/ui-smoke/`     |
+| `pnpm run clean`        | Retira generados y residuales | Salida de Node.js                 |
 | `pnpm run verify`       | Puerta completa               | `logs/verify.json` y logs previos |
 
 VS Code expone las mismas acciones en `.vscode/tasks.json`, con nombres cortos y emojis.
@@ -82,6 +87,7 @@ Las vistas se cargan de forma diferida. Three.js y los demás motores se importa
 - [Tareas realizadas](docs/TAREAS_REALIZADAS.md)
 - [Deuda técnica](docs/DEUDA_TECNICA.md)
 - [Métricas](docs/METRICAS.md)
+- [Mantenimiento](docs/MANTENIMIENTO.md)
 - [PRD](docs/PRD.md)
 - [ADR de drivers](docs/adr/0001-animation-drivers.md)
 

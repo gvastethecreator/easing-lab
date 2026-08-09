@@ -19,6 +19,9 @@ coverage
 .cache
 .vite-plus
 .pnpm-store/
+.output
+.vercel
+storybook-static
 
 # Local research and browser profiles
 .scratch/research/
@@ -39,6 +42,7 @@ junit.xml
 test-results
 playwright-report
 .nyc_output
+*.lcov
 *.pid
 *.pid.lock
 

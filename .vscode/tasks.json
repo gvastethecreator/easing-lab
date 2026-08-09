@@ -105,10 +105,31 @@
       "problemMatcher": []
     },
     {
+      "label": "🛡️ Audit",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["run", "deps:audit"],
+      "problemMatcher": []
+    },
+    {
       "label": "🔎 Unused",
       "type": "shell",
       "command": "pnpm",
       "args": ["run", "unused"],
+      "problemMatcher": []
+    },
+    {
+      "label": "🌐 UI",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["run", "smoke:ui"],
+      "problemMatcher": []
+    },
+    {
+      "label": "🧼 Clean",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["run", "clean"],
       "problemMatcher": []
     }
   ]
