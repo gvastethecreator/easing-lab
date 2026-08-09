@@ -18,7 +18,7 @@ coverage
 .tmp
 .cache
 .vite-plus
-bunx-cache
+.pnpm-store/
 
 # Local research and browser profiles
 .scratch/research/

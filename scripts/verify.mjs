@@ -7,8 +7,8 @@ const startedAt = new Date();
 const results = [];
 
 for (const check of checks) {
-  console.log(`\n[verify] bun run ${check}`);
-  const result = spawnSync("bun", ["run", check], {
+  console.log(`\n[verify] pnpm run ${check}`);
+  const result = spawnSync("pnpm", ["run", check], {
     cwd: process.cwd(),
     encoding: "utf8",
     shell: process.platform === "win32",

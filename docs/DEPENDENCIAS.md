@@ -1,6 +1,6 @@
 # Dependencias
 
-Revisión: **2026-07-30**. `bun.lock` fija el árbol instalado y `bun outdated` no informa paquetes desactualizados.
+Revisión de gestor: **2026-08-08**. `pnpm-lock.yaml` fija el árbol instalado; `pnpm run deps` consulta paquetes desactualizados.
 
 ## Producción
 
@@ -22,17 +22,17 @@ Revisión: **2026-07-30**. `bun.lock` fija el árbol instalado y `bun outdated` 
 | Tests    | `vitest`, `@vitest/coverage-v8`, Testing Library, `happy-dom`                   | Unitarios, integración y cobertura     |
 | Salud    | `knip`                                                                          | Código, exports y dependencias sin uso |
 
-OXC llega por Vite+; no se mantienen copias directas de `oxlint` u `oxfmt`. `@testing-library/dom` es un peer requerido por Testing Library React. Se retiró `@testing-library/user-event` porque no tenía uso. Las versiones con `^` se resuelven y quedan fijadas en `bun.lock`.
+OXC llega por Vite+; no se mantienen copias directas de `oxlint` u `oxfmt`. `@testing-library/dom` es un peer requerido por Testing Library React. Se retiró `@testing-library/user-event` porque no tenía uso. Las versiones con `^` se resuelven y quedan fijadas en `pnpm-lock.yaml`.
 
 Knip ignora `animejs`, `motion` y `three` en su control de dependencias porque los tres entran mediante `import()` dinámico. Sus archivos y exports sí pasan el resto del análisis; el build y las pruebas de drivers demuestran esos imports.
 
 ## Política de actualización
 
-1. Ejecutar `bun outdated` o `bun run deps`.
+1. Ejecutar `pnpm outdated` o `pnpm run deps`.
 2. Revisar notas de versión y compatibilidad de majors.
-3. Aplicar `bun update --latest`.
-4. Ejecutar `bun install --frozen-lockfile --ignore-scripts`.
-5. Ejecutar `bun run verify` y revisar `bun run metrics`.
+3. Aplicar `pnpm update --latest`.
+4. Ejecutar `pnpm install --frozen-lockfile --ignore-scripts`.
+5. Ejecutar `pnpm run verify` y revisar `pnpm run metrics`.
 6. Abrir cada motor en navegador cuando cambie una dependencia de runtime.
 
 En 2026-07-30, Vite+ 0.2.6, Vite 8.2.0 y sus paquetes internos quedaron resueltos en el mismo lockfile; no queda una discrepancia conocida de toolchain.

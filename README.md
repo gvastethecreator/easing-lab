@@ -2,7 +2,7 @@
 
 Laboratorio visual para explorar, editar, comparar y copiar curvas de easing. Incluye una pestaña propia para CSS Cubic Bezier, GSAP, Motion, Anime.js y Three.js. Cada motor muestra cards de curvas y una vista previa que usa el mismo progreso normalizado.
 
-Estado: **listo para desarrollo**. Dependencias y lockfile sincronizados el 2026-07-30; `bun outdated` no informa actualizaciones.
+Estado: **listo para desarrollo**. El gestor de paquetes vigente es pnpm y el árbol queda fijado en `pnpm-lock.yaml`.
 
 ## Funciones
 
@@ -17,7 +17,7 @@ Estado: **listo para desarrollo**. Dependencias y lockfile sincronizados el 2026
 
 ## Stack
 
-- Bun 1.3.14 como runtime y gestor de paquetes.
+- pnpm 11.20.0 como gestor de paquetes sobre Node.js.
 - React 19.2.8 y TypeScript 7.0.2.
 - Vite+ 0.2.6, Vite 8.2.0 y Rolldown.
 - Tailwind CSS 4.3.3 con tokens semánticos en `index.css`.
@@ -27,11 +27,11 @@ Estado: **listo para desarrollo**. Dependencias y lockfile sincronizados el 2026
 
 ## Inicio rápido
 
-Requiere Bun `>=1.3.14` y Node `>=20.19.0`.
+Requiere pnpm `>=11.20.0` y Node `>=20.19.0`.
 
 ```bash
-bun install --frozen-lockfile --ignore-scripts
-bun run dev
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm run dev
 ```
 
 Abre `http://localhost:3000`. El proyecto no necesita secretos ni variables de entorno.
@@ -40,30 +40,30 @@ Abre `http://localhost:3000`. El proyecto no necesita secretos ni variables de e
 
 | Comando                | Uso                           | Log                               |
 | ---------------------- | ----------------------------- | --------------------------------- |
-| `bun run dev`          | Servidor local                | `logs/dev.log`                    |
-| `bun run build`        | Build de producción           | `logs/build.log`                  |
-| `bun run preview`      | Sirve `dist/`                 | `logs/preview.log`                |
-| `bun run format`       | Corrige formato OXC           | `logs/format.log`                 |
-| `bun run format:check` | Comprueba formato             | `logs/format-check.log`           |
-| `bun run lint`         | Ejecuta Oxlint                | `logs/lint.log`                   |
-| `bun run typecheck`    | Comprueba TypeScript          | `logs/typecheck.log`              |
-| `bun run test`         | Suite Vitest                  | `logs/test.log`                   |
-| `bun run coverage`     | Cobertura V8                  | `logs/coverage.log`               |
-| `bun run deps`         | Dependencias desfasadas       | `logs/deps.log`                   |
-| `bun run unused`       | Código y dependencias sin uso | `logs/unused.log`                 |
-| `bun run metrics`      | Presupuestos del bundle       | `logs/metrics.log`                |
-| `bun run verify`       | Puerta completa               | `logs/verify.json` y logs previos |
+| `pnpm run dev`          | Servidor local                | `logs/dev.log`                    |
+| `pnpm run build`        | Build de producción           | `logs/build.log`                  |
+| `pnpm run preview`      | Sirve `dist/`                 | `logs/preview.log`                |
+| `pnpm run format`       | Corrige formato OXC           | `logs/format.log`                 |
+| `pnpm run format:check` | Comprueba formato             | `logs/format-check.log`           |
+| `pnpm run lint`         | Ejecuta Oxlint                | `logs/lint.log`                   |
+| `pnpm run typecheck`    | Comprueba TypeScript          | `logs/typecheck.log`              |
+| `pnpm run test`         | Suite Vitest                  | `logs/test.log`                   |
+| `pnpm run coverage`     | Cobertura V8                  | `logs/coverage.log`               |
+| `pnpm run deps`         | Dependencias desfasadas       | `logs/deps.log`                   |
+| `pnpm run unused`       | Código y dependencias sin uso | `logs/unused.log`                 |
+| `pnpm run metrics`      | Presupuestos del bundle       | `logs/metrics.log`                |
+| `pnpm run verify`       | Puerta completa               | `logs/verify.json` y logs previos |
 
 VS Code expone las mismas acciones en `.vscode/tasks.json`, con nombres cortos y emojis.
 
-`bun run check` valida el proyecto con Vite+ y `bun run verify` ejecuta la puerta completa.
+`pnpm run check` valida el proyecto con Vite+ y `pnpm run verify` ejecuta la puerta completa.
 
 Para actualizar dependencias y comprobar el árbol:
 
 ```bash
-bun update --latest
-bun install --frozen-lockfile --ignore-scripts
-bun run verify
+pnpm update --latest
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm run verify
 ```
 
 ## Arquitectura breve

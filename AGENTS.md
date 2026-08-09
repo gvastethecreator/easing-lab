@@ -2,7 +2,7 @@
 
 ## Contrato del proyecto
 
-- Usa Bun para instalar dependencias y ejecutar tareas.
+- Usa pnpm para instalar dependencias y ejecutar tareas sobre Node.js.
 - Conserva la interfaz, el sistema visual y los nombres de los flujos existentes salvo que una tarea los cambie de forma explícita.
 - Antes de modificar código, revisa el tracker local y el plan activo.
 - Registra las tareas y la deuda con evidencia de comandos y rutas afectadas.

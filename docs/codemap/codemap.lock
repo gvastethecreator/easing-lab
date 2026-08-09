@@ -1,0 +1,110 @@
+{
+  "current_commit": "f063bfe53ca7bd9ff0e0028ec852d787b91beac9",
+  "working_tree_dirty": true,
+  "generated_at": "2026-08-08T11:55:00Z",
+  "scanned_scope": [
+    "."
+  ],
+  "excluded_directories": [
+    ".cache",
+    ".git",
+    ".hg",
+    ".next",
+    ".nuxt",
+    ".svn",
+    ".turbo",
+    ".venv",
+    "__pycache__",
+    "build",
+    "coverage",
+    "dist",
+    "docs/codemap",
+    "generated",
+    "node_modules",
+    "out",
+    "target",
+    "vendor",
+    "venv"
+  ],
+  "fingerprint_algorithm": "sha256-path-content-v1",
+  "modules": [
+    {
+      "id": ".",
+      "path": ".",
+      "file_count": 20,
+      "fingerprint": "ae857e3a047cd3b34803c04f5f4587f6b553c120f75a5e7cf8076311975a41c6"
+    },
+    {
+      "id": ".scratch",
+      "path": ".scratch",
+      "file_count": 11,
+      "fingerprint": "bcb69d3b3a9884ee3cb8ab9c4cf68f7eba68b0d6412c8174b15cac894b2412c5"
+    },
+    {
+      "id": ".vscode",
+      "path": ".vscode",
+      "file_count": 2,
+      "fingerprint": "f09bb60f0075cf1555e4638d8a1cd579f1ede7d6b69f3d6505c5eaf7a49f2603"
+    },
+    {
+      "id": "animation",
+      "path": "animation",
+      "file_count": 2,
+      "fingerprint": "2a8f5c687007286459d7f0b4d58ce572d7f5ae823284b7c1d9b0f2c18c36e9f1"
+    },
+    {
+      "id": "components",
+      "path": "components",
+      "file_count": 27,
+      "fingerprint": "f8aa777e0df9b2214b718daa69ac0bce26902f30301dbe5f82bddc3e581ee18d"
+    },
+    {
+      "id": "contexts",
+      "path": "contexts",
+      "file_count": 2,
+      "fingerprint": "024ffbb2deef7d071da6ba78c48235a18b2e4704aae08aa182aa8980e0372f65"
+    },
+    {
+      "id": "docs",
+      "path": "docs",
+      "file_count": 14,
+      "fingerprint": "ceeeb206d8bae60df375933e27067230338554a51c3dc1bed432d4f4e0fa7af4"
+    },
+    {
+      "id": "hooks",
+      "path": "hooks",
+      "file_count": 6,
+      "fingerprint": "944810fb6909871a8d3988b88b2f140cfc7cc98d13fa42d6ffe649d861d3535d"
+    },
+    {
+      "id": "logs",
+      "path": "logs",
+      "file_count": 1,
+      "fingerprint": "def224f3cc3030475f7e6954504b3ae9a1615e893d9d0d3a2d782368586d21b1"
+    },
+    {
+      "id": "public",
+      "path": "public",
+      "file_count": 3,
+      "fingerprint": "2932f9ade86560fc44969e1ef73f732392c98f15b1b9fd4b96f60d63c90a4241"
+    },
+    {
+      "id": "scripts",
+      "path": "scripts",
+      "file_count": 3,
+      "fingerprint": "9919a5bd2e9e0713ff888e9d83e31d58c1ce1466c52afcdb5e161062a9d6f21f"
+    },
+    {
+      "id": "utils",
+      "path": "utils",
+      "file_count": 3,
+      "fingerprint": "170591662d7717573e40ccefcaf23ff56b7894bf032ce70a81b65d0ecd6d40d9"
+    },
+    {
+      "id": "views",
+      "path": "views",
+      "file_count": 4,
+      "fingerprint": "0bd5c6b786c92a4447fd0efbdacff1ab54db955ad6cad38ec7162066bfca33a2"
+    }
+  ]
+}

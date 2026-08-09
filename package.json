@@ -14,21 +14,21 @@
   },
   "type": "module",
   "scripts": {
-    "dev": "bun scripts/run-with-log.mjs dev vite",
-    "build": "bun scripts/run-with-log.mjs build vite build",
-    "preview": "bun scripts/run-with-log.mjs preview vite preview",
-    "lint": "bun scripts/run-with-log.mjs lint vp lint .",
-    "lint:fix": "bun scripts/run-with-log.mjs lint-fix vp lint --fix .",
-    "format": "bun scripts/run-with-log.mjs format vp fmt .",
-    "format:check": "bun scripts/run-with-log.mjs format-check vp fmt --check .",
-    "typecheck": "bun scripts/run-with-log.mjs typecheck tsc --noEmit",
-    "test": "bun scripts/run-with-log.mjs test vitest run",
-    "coverage": "bun scripts/run-with-log.mjs coverage vitest run --coverage",
-    "check": "bun scripts/run-with-log.mjs check vp check .",
-    "deps": "bun scripts/run-with-log.mjs deps bun outdated",
-    "unused": "bun scripts/run-with-log.mjs unused knip --production",
-    "metrics": "bun scripts/run-with-log.mjs metrics bun scripts/collect-metrics.mjs",
-    "verify": "bun scripts/verify.mjs"
+    "dev": "node scripts/run-with-log.mjs dev vite",
+    "build": "node scripts/run-with-log.mjs build vite build",
+    "preview": "node scripts/run-with-log.mjs preview vite preview",
+    "lint": "node scripts/run-with-log.mjs lint vp lint .",
+    "lint:fix": "node scripts/run-with-log.mjs lint-fix vp lint --fix .",
+    "format": "node scripts/run-with-log.mjs format vp fmt .",
+    "format:check": "node scripts/run-with-log.mjs format-check vp fmt --check .",
+    "typecheck": "node scripts/run-with-log.mjs typecheck tsc --noEmit",
+    "test": "node scripts/run-with-log.mjs test vitest run",
+    "coverage": "node scripts/run-with-log.mjs coverage vitest run --coverage",
+    "check": "node scripts/run-with-log.mjs check vp check .",
+    "deps": "node scripts/run-with-log.mjs deps pnpm outdated",
+    "unused": "node scripts/run-with-log.mjs unused knip --production",
+    "metrics": "node scripts/run-with-log.mjs metrics node scripts/collect-metrics.mjs",
+    "verify": "node scripts/verify.mjs"
   },
   "dependencies": {
     "animejs": "4.5.0",
@@ -58,8 +58,8 @@
     "vitest": "^4.1.10"
   },
   "engines": {
-    "bun": ">=1.3.14",
-    "node": ">=20.19.0"
+    "node": ">=20.19.0",
+    "pnpm": ">=11.20.0"
   },
-  "packageManager": "bun@1.3.14"
+  "packageManager": "pnpm@11.20.0"
 }

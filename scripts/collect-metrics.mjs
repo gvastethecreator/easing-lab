@@ -6,7 +6,7 @@ const root = process.cwd();
 const dist = resolve(root, "dist");
 
 if (!existsSync(dist)) {
-  throw new Error("No existe dist/. Ejecuta `bun run build` antes de medir.");
+  throw new Error("No existe dist/. Ejecuta `pnpm run build` antes de medir.");
 }
 
 const walk = (directory) =>

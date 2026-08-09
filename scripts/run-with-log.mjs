@@ -5,7 +5,7 @@ import { spawn } from "node:child_process";
 const [logName, command, ...args] = process.argv.slice(2);
 
 if (!logName || !command) {
-  console.error("Uso: bun scripts/run-with-log.mjs <log> <comando> [...args]");
+  console.error("Uso: node scripts/run-with-log.mjs <log> <comando> [...args]");
   process.exit(1);
 }
 
@@ -20,29 +20,12 @@ const heading = `\n=== ${new Date(startedAt).toISOString()} | ${command} ${args.
 process.stdout.write(heading);
 log.write(heading);
 
-let spawnCommand = command;
-let spawnArgs = args;
-
-if (command === "vp") {
-  spawnCommand = "bun";
-  spawnArgs = ["x", "vite-plus", ...args];
-} else if (command === "tsc") {
-  spawnCommand = "bun";
-  spawnArgs = ["x", "tsc", ...args];
-} else if (command === "vitest") {
-  spawnCommand = "bun";
-  spawnArgs = ["x", "vitest", ...args];
-} else if (command === "knip") {
-  spawnCommand = "bun";
-  spawnArgs = ["x", "knip", ...args];
-}
-
 const env = {
   ...process.env,
   PATH: `${resolve(process.cwd(), "node_modules", ".bin")};${process.env.PATH || ""}`,
 };
 
-const child = spawn(spawnCommand, spawnArgs, {
+const child = spawn(command, args, {
   cwd: process.cwd(),
   env,
   shell: process.platform === "win32",
