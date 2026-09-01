@@ -23,9 +23,9 @@ coverage
 .vercel
 storybook-static
 
-# Local research and browser profiles
-.scratch/research/
-.scratch/reports/**/chrome-*/
+# Local operator storage
+.scratch/
+.local/
 
 # Local env
 .env
@@ -61,3 +61,4 @@ playwright-report
 *.sln
 *.sw?
 *.tsbuildinfo
+

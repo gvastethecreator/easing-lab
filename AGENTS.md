@@ -1,22 +1,15 @@
-# Easing Lab: notas para agentes
+# Agents
 
-## Contrato del proyecto
+Easing Lab uses Node.js and pnpm. Keep changes focused, preserve the shared progress contract, and test the real engine path you changed.
 
-- Usa pnpm para instalar dependencias y ejecutar tareas sobre Node.js.
-- Conserva la interfaz, el sistema visual y los nombres de los flujos existentes salvo que una tarea los cambie de forma explícita.
-- Antes de modificar código, revisa el tracker local y el plan activo.
-- Registra las tareas y la deuda con evidencia de comandos y rutas afectadas.
+```bash
+pnpm install --frozen-lockfile
+pnpm run verify
+pnpm run smoke:ui
+```
 
-## Agent skills
+Use `pnpm run dev` for local work. Add or update the nearest existing test when behavior changes. Before opening a pull request, confirm that the app has no horizontal overflow at 390 px and that reduced motion still works.
 
-### Issue tracker
+See docs/component-guide.md for UI seams.
 
-Project work lives under `.scratch/`; remote issues and PRs are read-only sources. See `docs/agents/issue-tracker.md`.
 
-### Triage labels
-
-Use `bug` and `enhancement` for categories and the local lifecycle values in `docs/agents/triage-labels.md` for status.
-
-### Domain docs
-
-This is a single-context project. Consult `docs/agents/domain.md` before exploring domain code.

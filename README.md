@@ -1,96 +1,96 @@
-# Easy Easing
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/header/activity.svg?title=Easing+Lab&subtitle=Shape+motion+across+CSS%2C+GSAP%2C+Motion%2C+Anime.js%2C+and+Three.js&logo=css3&theme=violet&align=center&mode=dark" />
+    <img alt="Easing Lab" src="https://shieldcn.dev/header/activity.svg?title=Easing+Lab&subtitle=Shape+motion+across+CSS%2C+GSAP%2C+Motion%2C+Anime.js%2C+and+Three.js&logo=css3&theme=violet&align=center&mode=light" />
+  </picture>
+</p>
 
-Laboratorio visual para explorar, editar, comparar y copiar curvas de easing. Incluye una pestaña propia para CSS Cubic Bezier, GSAP, Motion, Anime.js y Three.js. Cada motor muestra cards de curvas y una vista previa que usa el mismo progreso normalizado.
+<p align="center">
+  <a href="https://github.com/gvastethecreator/easing-lab/actions/workflows/ci.yml"><img alt="CI status" src="https://shieldcn.dev/github/ci/gvastethecreator/easing-lab.svg?workflow=CI&branch=main&variant=secondary&size=xs" /></a>
+  <a href="https://github.com/gvastethecreator/easing-lab/stargazers"><img alt="GitHub stars" src="https://shieldcn.dev/github/stars/gvastethecreator/easing-lab.svg?variant=secondary&size=xs" /></a>
+  <a href="https://github.com/gvastethecreator/easing-lab/commits/main"><img alt="Last commit" src="https://shieldcn.dev/github/last-commit/gvastethecreator/easing-lab.svg?variant=secondary&size=xs" /></a>
+  <a href="https://gvastethecreator.github.io/easing-lab/"><img alt="Open Easing Lab" src="https://shieldcn.dev/badge/demo-live-8b5cf6.svg?logo=githubpages&variant=branded&size=xs" /></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://shieldcn.dev/github/license/gvastethecreator/easing-lab.svg?variant=secondary&size=xs" /></a>
+</p>
 
-Estado: **listo para desarrollo**. El gestor de paquetes vigente es pnpm y el árbol queda fijado en `pnpm-lock.yaml`.
+Easing Lab is a visual workbench for exploring, editing, comparing, and copying motion curves. One normalized progress model drives CSS Cubic Bézier, GSAP, Motion, Anime.js, and Three.js so the same curve can be judged across engines without double easing.
 
-## Funciones
+[Open Easing Lab](https://gvastethecreator.github.io/easing-lab/)
 
-- Editor `cubic-bezier()` con arrastre, entradas numéricas, presets, undo y redo.
-- Editor multipunto para `GSAP CustomEase`.
-- Catálogo de 67 curvas en CSS, Motion, Anime.js y Three.js.
-- Galería propia de curvas multipunto en GSAP.
-- Previews de mover, escalar, rotar y stagger; Three.js añade un canvas WebGL.
-- Play/pausa global, tema claro/oscuro y selección de acento.
-- Navegación de escritorio por tabs y menú compacto en pantallas pequeñas.
-- Enlaces compartibles a cada laboratorio: `#cubic`, `#gsap`, `#motion`, `#animejs` y `#three`.
-- Respeto por `prefers-reduced-motion` y controles con nombres accesibles.
-- Pausa automática de drivers cuando la pestaña queda oculta.
+## Product tour
 
-## Stack
+| Cubic Bézier editor                                                                                                               | GSAP CustomEase                                                                                                 |
+| --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| <img src="docs/assets/screenshots/cubic-editor.png" alt="Easing Lab Cubic Bézier editor with motion previews and preset cards" /> | <img src="docs/assets/screenshots/gsap-custom-ease.png" alt="Easing Lab multipoint GSAP CustomEase editor" />   |
+| **Motion preset browser**                                                                                                         | **Three.js preview**                                                                                            |
+| <img src="docs/assets/screenshots/motion-presets.png" alt="Easing Lab Motion preset browser and code output" />                   | <img src="docs/assets/screenshots/threejs-preview.png" alt="Easing Lab Three.js easing preview and controls" /> |
 
-- pnpm 11.20.0 como gestor de paquetes sobre Node.js.
-- React 19.2.8 y TypeScript 7.0.2.
-- Vite+ 0.2.8, Vite 8.2.1 y Rolldown.
-- Tailwind CSS 4.3.3 con tokens semánticos en `index.css`.
-- OXC, a través de Vite+, para lint y formato.
-- Vitest 4.1.10, Testing Library y happy-dom.
-- GSAP 3.15.0, Motion 13.0.0, Anime.js 4.5.0 y Three.js 0.185.1.
+## What it does
 
-## Inicio rápido
+- Edit `cubic-bezier()` curves with draggable handles, numeric input, presets, undo, and redo.
+- Build multipoint GSAP `CustomEase` paths.
+- Browse 67 CSS, Motion, Anime.js, and Three.js curves plus a dedicated GSAP gallery.
+- Compare move, scale, rotate, and stagger previews; Three.js adds a real WebGL scene.
+- Copy values and engine-specific integration code.
+- Share direct links with `#cubic`, `#gsap`, `#motion`, `#animejs`, and `#three`.
+- Switch themes and accents without losing the active curve.
+- Pause drivers automatically when the document is hidden.
+- Preserve keyboard access, named controls, responsive navigation, and reduced motion.
 
-Requiere pnpm `>=11.20.0` y Node `>=20.19.0`.
+## Quick start
+
+Requires Node.js `>=20.19.0` and pnpm `>=12`.
 
 ```bash
-pnpm install --frozen-lockfile --ignore-scripts
+pnpm install --frozen-lockfile
 pnpm run dev
 ```
 
-Abre `http://localhost:3000`. El proyecto no necesita secretos ni variables de entorno.
+Open `http://localhost:3000`. The project does not require secrets or environment variables.
 
-## Tareas
+## Engine contract
 
-| Comando                 | Uso                           | Log                               |
-| ----------------------- | ----------------------------- | --------------------------------- |
-| `pnpm run dev`          | Servidor local                | `logs/dev.log`                    |
-| `pnpm run build`        | Build de producción           | `logs/build.log`                  |
-| `pnpm run preview`      | Sirve `dist/`                 | `logs/preview.log`                |
-| `pnpm run format`       | Corrige formato OXC           | `logs/format.log`                 |
-| `pnpm run format:check` | Comprueba formato             | `logs/format-check.log`           |
-| `pnpm run lint`         | Ejecuta Oxlint                | `logs/lint.log`                   |
-| `pnpm run typecheck`    | Comprueba TypeScript          | `logs/typecheck.log`              |
-| `pnpm run test`         | Suite Vitest                  | `logs/test.log`                   |
-| `pnpm run coverage`     | Cobertura V8                  | `logs/coverage.log`               |
-| `pnpm run deps`         | Dependencias desfasadas       | Salida de pnpm                    |
-| `pnpm run deps:audit`   | Auditoría de seguridad        | Salida de pnpm                    |
-| `pnpm run unused`       | Código y dependencias sin uso | `logs/unused.log`                 |
-| `pnpm run metrics`      | Presupuestos del bundle       | `logs/metrics.log`                |
-| `pnpm run smoke:ui`     | Cinco vistas en desktop/móvil | `.scratch/research/ui-smoke/`     |
-| `pnpm run clean`        | Retira generados y residuales | Salida de Node.js                 |
-| `pnpm run verify`       | Puerta completa               | `logs/verify.json` y logs previos |
+`animation/progressDrivers.ts` adapts every engine to `play`, `pause`, and `dispose`. Drivers publish linear progress from `0` to `1`; `AnimationPreview` applies the selected easing once. Per-frame progress stays in a ref, outside React render state.
 
-VS Code expone las mismas acciones en `.vscode/tasks.json`, con nombres cortos y emojis.
+| Lab      | Editing model                        | Runtime                          |
+| -------- | ------------------------------------ | -------------------------------- |
+| Cubic    | Two Bézier handles and numeric input | Shared DOM preview               |
+| GSAP     | Multipoint `CustomEase` path         | GSAP driver                      |
+| Motion   | Shared preset browser                | Motion `animate()` driver        |
+| Anime.js | Shared preset browser                | Anime.js driver                  |
+| Three.js | Shared preset browser                | Three.js timer and WebGL preview |
 
-`pnpm run check` valida el proyecto con Vite+ y `pnpm run verify` ejecuta la puerta completa.
+Views load on demand. The initial bundle excludes Motion, Anime.js, and Three.js until their lab opens.
 
-Para actualizar dependencias y comprobar el árbol:
+## Commands
 
-```bash
-pnpm update --latest
-pnpm install --frozen-lockfile --ignore-scripts
-pnpm run verify
-```
+| Command                | Purpose                                                       |
+| ---------------------- | ------------------------------------------------------------- |
+| `pnpm run dev`         | Start the development server                                  |
+| `pnpm run build`       | Build production output                                       |
+| `pnpm run build:pages` | Build for `/easing-lab/` on GitHub Pages                      |
+| `pnpm run verify`      | Run format, lint, types, dead-code, tests, build, and metrics |
+| `pnpm run smoke:ui`    | Check all five labs in desktop and mobile Chromium            |
+| `pnpm run coverage`    | Generate V8 coverage                                          |
+| `pnpm run deps`        | Report outdated dependencies                                  |
+| `pnpm run deps:audit`  | Audit the dependency tree                                     |
+| `pnpm run clean`       | Remove bounded reproducible output                            |
 
-## Arquitectura breve
+## Documentation
 
-`animation/progressDrivers.ts` adapta cada motor al contrato `play`, `pause` y `dispose`. Los drivers publican progreso lineal de `0` a `1`; `AnimationPreview` aplica una sola vez la curva elegida. React gestiona estado y vistas, pero el progreso por frame vive en una ref para evitar renders continuos.
+- [Dependencies](docs/dependencies.md)
+- [Component guide](docs/component-guide.md)
+- [Deployment](docs/deployment.md)
 
-Las vistas se cargan de forma diferida. Three.js y los demás motores se importan al abrir su pestaña. `EasingPresetBrowser` comparte filtros y cards entre Cubic, Motion, Anime.js y Three.js.
+## Support the work
 
-## Documentación
+If Easing Lab helps you shape better motion, you can sponsor continued work through [GitHub Sponsors](https://github.com/sponsors/gvastethecreator) or [Ko-fi](https://ko-fi.com/gvaste).
 
-- [Arquitectura](docs/ARQUITECTURA.md)
-- [Dependencias](docs/DEPENDENCIAS.md)
-- [Sistema de diseño](docs/SISTEMA_DISENO.md)
-- [Guía de componentes](docs/GUIA_COMPONENTES.md)
-- [Revisión general](docs/REVISION_GENERAL.md)
-- [Tareas realizadas](docs/TAREAS_REALIZADAS.md)
-- [Deuda técnica](docs/DEUDA_TECNICA.md)
-- [Métricas](docs/METRICAS.md)
-- [Mantenimiento](docs/MANTENIMIENTO.md)
-- [PRD](docs/PRD.md)
-- [ADR de drivers](docs/adr/0001-animation-drivers.md)
+## Contributing and security
 
-## Licencia
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the local gates. Report vulnerabilities through the private process in [SECURITY.md](SECURITY.md).
+
+## License
 
 [MIT](LICENSE)
+
