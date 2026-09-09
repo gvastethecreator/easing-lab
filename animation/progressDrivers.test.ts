@@ -86,7 +86,7 @@ describe('createProgressDriver', () => {
     expect(dispose).toHaveBeenCalledOnce();
   });
 
-  it('usa el reloj de Three.js y cancela su frame al pausar', async () => {
+  it('uses the Three.js timer and cancels its frame when paused', async () => {
     const scheduledFrame: { current: FrameRequestCallback | null } = { current: null };
     const requestAnimationFrame = vi.fn((callback: FrameRequestCallback) => {
       scheduledFrame.current = callback;

@@ -2,7 +2,7 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "🚀 Dev",
+      "label": "▶️ Dev",
       "type": "shell",
       "command": "pnpm",
       "args": ["run", "dev"],
@@ -134,3 +134,4 @@
     }
   ]
 }
+

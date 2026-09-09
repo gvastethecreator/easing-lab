@@ -69,7 +69,8 @@ export const useMasterProgressAnimation = ({
       })
       .catch((error: unknown) => {
         if (cancelled) return;
-        const message = error instanceof Error ? error.message : 'No se pudo cargar el motor.';
+        const message =
+          error instanceof Error ? error.message : 'The animation engine could not load.';
         setState({ status: 'error', error: message });
       });
 

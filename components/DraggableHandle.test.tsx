@@ -6,7 +6,7 @@ import type { Point } from '../types';
 const createContainerRef = () => ({ current: null as SVGSVGElement | null });
 
 describe('DraggableHandle', () => {
-  it('permite mover el punto con teclado', () => {
+  it('moves the point with the keyboard', () => {
     const onDrag = vi.fn();
 
     render(
@@ -27,7 +27,7 @@ describe('DraggableHandle', () => {
     expect(onDrag).toHaveBeenCalledWith({ x: 0.5, y: 0.51 });
   });
 
-  it('dispara selección con Enter y respeta snap en teclado', () => {
+  it('selects with Enter and respects keyboard snapping', () => {
     const onSelect = vi.fn();
     const onDrag = vi.fn();
 
@@ -53,7 +53,7 @@ describe('DraggableHandle', () => {
     expect(onDrag).toHaveBeenCalledWith({ x: 0.5, y: 0.5 });
   });
 
-  it('si está deshabilitado no responde al teclado', () => {
+  it('does not respond to the keyboard while disabled', () => {
     const onDrag = vi.fn();
 
     render(
@@ -75,7 +75,7 @@ describe('DraggableHandle', () => {
     expect(onDrag).not.toHaveBeenCalled();
   });
 
-  it('muestra línea de conexión cuando el handle tiene connectedTo', () => {
+  it('shows a connection line when the handle has connectedTo', () => {
     render(
       <svg>
         <DraggableHandle

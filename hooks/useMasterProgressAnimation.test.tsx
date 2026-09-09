@@ -23,7 +23,7 @@ describe('useMasterProgressAnimation', () => {
     setVisibility('visible');
   });
 
-  it('pausa el driver fuera de pantalla y lo reanuda al volver', async () => {
+  it('pauses the driver while hidden and resumes it when visible', async () => {
     const progressRef = { current: { progress: 0 } };
     const { unmount } = renderHook(() =>
       useMasterProgressAnimation({

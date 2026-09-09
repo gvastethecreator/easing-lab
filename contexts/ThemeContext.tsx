@@ -12,8 +12,8 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 /**
- * Resuelve el tema inicial.
- * Política actual: oscuro por defecto, salvo preferencia persistida en localStorage.
+ * Resolves the initial theme.
+ * Current policy: dark by default unless localStorage contains a saved light preference.
  */
 const getInitialDarkMode = (): boolean => {
   if (typeof window === 'undefined') {

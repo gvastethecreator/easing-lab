@@ -23,7 +23,7 @@ const insideRoot = (target) => target.startsWith(`${root}${path.sep}`);
 
 for (const relativePath of generatedPaths) {
   const target = path.resolve(root, relativePath);
-  if (!insideRoot(target)) throw new Error(`Destino inseguro: ${target}`);
+  if (!insideRoot(target)) throw new Error(`Unsafe cleanup target: ${target}`);
   await rm(target, { force: true, recursive: true });
 }
 
@@ -31,7 +31,7 @@ const logsDirectory = path.join(root, 'logs');
 for (const entry of await readdir(logsDirectory, { withFileTypes: true }).catch(() => [])) {
   if (entry.name === '.gitkeep') continue;
   const target = path.join(logsDirectory, entry.name);
-  if (!insideRoot(target)) throw new Error(`Destino inseguro: ${target}`);
+  if (!insideRoot(target)) throw new Error(`Unsafe cleanup target: ${target}`);
   await rm(target, { force: true, recursive: true });
 }
 
@@ -42,9 +42,9 @@ for (const report of await readdir(reportsDirectory, { withFileTypes: true }).ca
   for (const entry of await readdir(reportDirectory, { withFileTypes: true }).catch(() => [])) {
     if (!entry.isDirectory() || !entry.name.startsWith('chrome-')) continue;
     const target = path.join(reportDirectory, entry.name);
-    if (!insideRoot(target)) throw new Error(`Destino inseguro: ${target}`);
+    if (!insideRoot(target)) throw new Error(`Unsafe cleanup target: ${target}`);
     await rm(target, { force: true, recursive: true });
   }
 }
 
-console.log('Generados, logs y perfiles de navegador retirados.');
+console.log('Removed generated output, logs, and browser profiles.');

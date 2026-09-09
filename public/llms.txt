@@ -1,4 +1,4 @@
-# Easy Easing
+# Easing Lab
 
 Interactive easing curve editor for CSS, GSAP, Motion, Anime.js, and Three.js.
 

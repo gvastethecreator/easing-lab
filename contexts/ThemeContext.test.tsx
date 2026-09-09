@@ -61,7 +61,7 @@ describe('ThemeContext', () => {
     document.documentElement.classList.remove('dark');
   });
 
-  it('usa modo oscuro por defecto cuando no hay preferencia guardada', async () => {
+  it('uses dark mode by default when no preference is saved', async () => {
     render(
       <ThemeProvider>
         <ThemeConsumer />
@@ -75,7 +75,7 @@ describe('ThemeContext', () => {
     });
   });
 
-  it('respeta preferencia light guardada y permite alternar', async () => {
+  it('respects a saved light preference and supports toggling', async () => {
     window.localStorage.setItem('theme', 'light');
 
     render(

@@ -31,13 +31,13 @@ describe('UniversalGraphCard', () => {
     writeTextMock.mockClear();
   });
 
-  it('mantiene un snapshot estable de la tarjeta base', () => {
+  it('keeps a stable snapshot of the base card', () => {
     const { asFragment } = render(
       <UniversalGraphCard
         id="ease-in-out"
         title="Ease In Out"
         subtitle="cubic-bezier(0.42, 0, 0.58, 1)"
-        description="Curva equilibrada para entradas y salidas."
+        description="A balanced curve for entrances and exits."
         pathData="M 0 224 C 94 224, 130 0, 224 0"
         animationEase="power1.out"
         onSelect={vi.fn()}
@@ -48,13 +48,13 @@ describe('UniversalGraphCard', () => {
     expect(asFragment()).toMatchSnapshot();
   });
 
-  it('copia el easing y muestra feedback visual temporal', () => {
+  it('copies the easing and shows temporary visual feedback', () => {
     const { container } = render(
       <UniversalGraphCard
         id="ease-in-out"
         title="Ease In Out"
         subtitle="cubic-bezier(0.42, 0, 0.58, 1)"
-        description="Curva equilibrada para entradas y salidas."
+        description="A balanced curve for entrances and exits."
         pathData="M 0 224 C 94 224, 130 0, 224 0"
         animationEase="power1.out"
         onSelect={vi.fn()}

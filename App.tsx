@@ -104,7 +104,7 @@ const App: React.FC = () => {
           className="mx-auto mb-4 flex w-[calc(100%-2rem)] max-w-7xl items-center justify-between gap-3 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-text-primary"
         >
           <span>
-            {getAnimationEngineLabel(engine)} no pudo iniciar: {engineState.error}
+            {getAnimationEngineLabel(engine)} could not start: {engineState.error}
           </span>
           {engine !== 'gsap' && (
             <button
@@ -112,7 +112,7 @@ const App: React.FC = () => {
               onClick={() => changeView('gsap')}
               className="shrink-0 rounded-lg bg-accent-primary px-3 py-1.5 text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-accent-primary"
             >
-              Usar GSAP
+              Use GSAP
             </button>
           )}
         </div>
@@ -121,7 +121,7 @@ const App: React.FC = () => {
         <Suspense
           fallback={
             <div className="flex items-center justify-center min-h-90 text-text-secondary text-sm">
-              Cargando editor…
+              Loading editor…
             </div>
           }
         >

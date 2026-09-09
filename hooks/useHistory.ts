@@ -67,7 +67,7 @@ function areValuesEqual(left: unknown, right: unknown): boolean {
 }
 
 /**
- * Hook de historial genérico con soporte de undo/redo y actualizaciones transitorias.
+ * Generic history hook with undo/redo and transient updates.
  */
 export function useHistory<T>(initialState: T, maxHistory = 50) {
   const [state, setState] = useState<HistoryState<T>>({

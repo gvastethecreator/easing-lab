@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-08-09T12:56:45Z",
-  "generated_from_commit": "b438a6e8eedbf83e89815fa3a41544908af3c2a8",
+  "generated_at": "2026-08-15T09:31:20Z",
+  "generated_from_commit": "7168fc6d9312edd7ae26b371609c586d74bebd5b",
   "scope": [
     "."
   ],
@@ -37,8 +37,7 @@
       "type": "module",
       "boundary": "Animationconfig",
       "entrypoints": [
-        "animationConfig.ts:PreviewAnimationType",
-        "animationConfig.ts:getViewFromHash"
+        "animationConfig.ts:PreviewAnimationType"
       ],
       "tests": [
         "animationConfig.test.ts"
@@ -259,7 +258,7 @@
       "type": "module",
       "boundary": "Repository",
       "entrypoints": [
-        "README.md:Easy Easing"
+        "README.md:Product tour"
       ],
       "tests": [],
       "constraints": [
@@ -270,7 +269,7 @@
         "locations": [
           {
             "path": "README.md",
-            "symbol": "Easy Easing"
+            "symbol": "Product tour"
           }
         ]
       }
@@ -305,11 +304,7 @@
       "type": "service",
       "boundary": "Scripts",
       "entrypoints": [
-        "scripts/clean.mjs:generatedPaths",
-        "scripts/collect-metrics.mjs:root",
-        "scripts/run-with-log.mjs:commandEntrypoints",
-        "scripts/ui-smoke.mjs:views",
-        "scripts/verify.mjs:checks"
+        "scripts/clean.mjs:root"
       ],
       "tests": [],
       "constraints": [
@@ -319,12 +314,8 @@
         "status": "verified",
         "locations": [
           {
-            "path": "scripts/collect-metrics.mjs",
+            "path": "scripts/clean.mjs",
             "symbol": "root"
-          },
-          {
-            "path": "scripts/ui-smoke.mjs",
-            "symbol": "views"
           }
         ]
       }
@@ -918,8 +909,8 @@
             "symbol": "react"
           },
           {
-            "path": "hooks/useMasterProgressAnimation.ts",
-            "symbol": "react"
+            "path": "hooks/useMasterProgressAnimation.test.tsx",
+            "symbol": "@testing-library/react"
           }
         ]
       }
@@ -1046,20 +1037,6 @@
     },
     {
       "from": "repository",
-      "to": "index",
-      "type": "reads",
-      "evidence": {
-        "status": "verified",
-        "locations": [
-          {
-            "path": "README.md",
-            "symbol": "index.css"
-          }
-        ]
-      }
-    },
-    {
-      "from": "repository",
       "to": "scripts",
       "type": "calls",
       "evidence": {
@@ -1072,6 +1049,14 @@
           {
             "path": "package.json",
             "symbol": "scripts/collect-metrics.mjs"
+          },
+          {
+            "path": "package.json",
+            "symbol": "scripts/ui-smoke.mjs"
+          },
+          {
+            "path": "package.json",
+            "symbol": "scripts/clean.mjs"
           },
           {
             "path": "package.json",

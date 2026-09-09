@@ -1,7 +1,7 @@
 {
-  "current_commit": "b438a6e8eedbf83e89815fa3a41544908af3c2a8",
+  "source_commit": "7168fc6d9312edd7ae26b371609c586d74bebd5b",
   "working_tree_dirty": true,
-  "generated_at": "2026-08-09T12:56:45Z",
+  "generated_at": "2026-08-15T09:31:20Z",
   "scanned_scope": [
     "."
   ],
@@ -11,6 +11,7 @@
     ".hg",
     ".next",
     ".nuxt",
+    ".scratch",
     ".svn",
     ".turbo",
     ".venv",
@@ -32,13 +33,7 @@
       "id": ".",
       "path": ".",
       "file_count": 20,
-      "fingerprint": "75acd6ce8aedfb884aa9eb28b4e67fe41b5384f1cb2f3295333b6ecec8cf08ef"
-    },
-    {
-      "id": ".scratch",
-      "path": ".scratch",
-      "file_count": 11,
-      "fingerprint": "ff6cccda4b7eb8455c7765f0b1363e3b0d0052d7efcf48c00c5d3f06407967af"
+      "fingerprint": "c19cea8579ca5c7169530ae6a0db05ce3afadb3555961410d422ef6a117a3b28"
     },
     {
       "id": ".vscode",
@@ -50,31 +45,31 @@
       "id": "animation",
       "path": "animation",
       "file_count": 2,
-      "fingerprint": "376820841c65a70096d4df2a5407fad59618ddcb7e93bc3a4b0b9f4452c9d557"
+      "fingerprint": "c46cb81b869a9b58ee8870ca0e4e00fcb0b05fa7b92aa5c570639f4e67637855"
     },
     {
       "id": "components",
       "path": "components",
       "file_count": 27,
-      "fingerprint": "40316ea3bcf8d13ed1693a9de7fe9d625a9bb9615d2b18f7d8b3fb8db2fffc05"
+      "fingerprint": "d2d41d6e4f2299e89f15ea0a97cc6090e5441724da0b993328911d8774c5c42a"
     },
     {
       "id": "contexts",
       "path": "contexts",
       "file_count": 2,
-      "fingerprint": "10b800910d1b956e22293a3f57e19ed5cf04da8a95d86c024e31198e2a0ae190"
+      "fingerprint": "d3cdb52becadb3409a2909094da403299873bd10500cbc3084269b1e1db89167"
     },
     {
       "id": "docs",
       "path": "docs",
-      "file_count": 14,
-      "fingerprint": "d0c68c6530730d058d78ba8d308270bc691a8afeb56f0866074618d6d737bb17"
+      "file_count": 15,
+      "fingerprint": "0a0a0c81faa32f1032bb5998aa997cdbd313998a5cb06ba830fd3554bad89980"
     },
     {
       "id": "hooks",
       "path": "hooks",
-      "file_count": 6,
-      "fingerprint": "1c8c1ea6eb9696737a9ebaee3b9dff6f165870b454d18a5dd660a34da70ca8bc"
+      "file_count": 7,
+      "fingerprint": "004174b16d42566eb569f297b3a406962121f2f064b3b76a3a85311627f1fa1e"
     },
     {
       "id": "logs",
@@ -91,20 +86,20 @@
     {
       "id": "scripts",
       "path": "scripts",
-      "file_count": 3,
-      "fingerprint": "99d413292dbf9bf4cca2226be2c4758662429051a6a305dd7783a99680aba048"
+      "file_count": 5,
+      "fingerprint": "003d575ffa5b7d9bbc884f8f6ba148808e687924281c36c3184e6254e20f48d3"
     },
     {
       "id": "utils",
       "path": "utils",
       "file_count": 3,
-      "fingerprint": "c3eaef6f424905b983e898fa38c2ca5e8d7aeffc1dab735a7810a9d906c3cb10"
+      "fingerprint": "ee2eb26a5198d7d9ad8a4c8b51272c5315d309c173af8a07253c3a8e69a85c66"
     },
     {
       "id": "views",
       "path": "views",
       "file_count": 4,
-      "fingerprint": "c560e595fd6f60abce25d4afc76ad1add7f038c1f808c1d7303c8b0ba5dd34e9"
+      "fingerprint": "bba76726c5a04fa727dbbef8c1364ba2704a5439d693e4c2935b6135373865b5"
     }
   ]
 }

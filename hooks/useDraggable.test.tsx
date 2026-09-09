@@ -28,7 +28,7 @@ describe('useDraggable', () => {
     vi.restoreAllMocks();
   });
 
-  it('convierte mousemove en coordenadas SVG durante un drag', () => {
+  it('converts mouse movement into SVG coordinates during a drag', () => {
     const listeners = new Map<string, EventListenerOrEventListenerObject>();
 
     vi.spyOn(window, 'addEventListener').mockImplementation((type, listener) => {

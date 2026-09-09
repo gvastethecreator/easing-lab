@@ -12,6 +12,7 @@ const config = {
   preview: {
     host: '0.0.0.0',
     port: 4173,
+    strictPort: true,
   },
   build: {
     target: 'es2023',
@@ -36,9 +37,10 @@ const config = {
   test: {
     globals: true,
     environment: 'happy-dom',
+    pool: 'threads',
     setupFiles: ['./vitest.setup.ts'],
     include: ['**/*.{test,spec}.{ts,tsx}'],
-    exclude: ['**/node_modules/**', 'dist/**', 'coverage/**', 'logs/**'],
+    exclude: ['**/node_modules/**', 'dist/**', 'coverage/**', 'logs/**', '**/.scratch/**'],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html', 'json-summary'],

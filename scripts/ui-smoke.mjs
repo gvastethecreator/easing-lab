@@ -60,7 +60,7 @@ async function waitForHttp(url, attempts = 120) {
     }
     await sleep(250);
   }
-  throw new Error(`El preview no inició: ${url}\n${serverOutput}`);
+  throw new Error(`The preview did not start: ${url}\n${serverOutput}`);
 }
 
 async function debuggerSocketUrl(attempts = 120) {
@@ -75,7 +75,7 @@ async function debuggerSocketUrl(attempts = 120) {
     }
     await sleep(250);
   }
-  throw new Error('Chrome DevTools no inició.');
+  throw new Error('Chrome DevTools did not start.');
 }
 
 let messageId = 0;
@@ -87,7 +87,7 @@ function send(socket, method, params = {}) {
   return new Promise((resolveMessage, rejectMessage) => {
     const timeout = setTimeout(() => {
       pending.delete(id);
-      rejectMessage(new Error(`CDP ${method} agotó el tiempo.`));
+      rejectMessage(new Error(`CDP ${method} timed out.`));
     }, 30_000);
     pending.set(id, { rejectMessage, resolveMessage, timeout });
   });
@@ -100,7 +100,7 @@ async function evaluate(socket, expression) {
     returnByValue: true,
   });
   if (response.exceptionDetails) {
-    throw new Error(response.exceptionDetails.text ?? 'Falló la evaluación en navegador.');
+    throw new Error(response.exceptionDetails.text ?? 'Browser evaluation failed.');
   }
   return response.result?.value;
 }
@@ -186,7 +186,7 @@ try {
       report.runtimeErrors.push(
         message.params?.exceptionDetails?.exception?.description ??
           message.params?.exceptionDetails?.text ??
-          'Excepción de runtime'
+          'Runtime exception'
       );
     }
   });
@@ -203,7 +203,7 @@ try {
       });
       await waitFor(
         socket,
-        `document.readyState === 'complete' && location.hash === '#${view}' && document.querySelector('[role="status"]')?.textContent?.includes('ready') && Boolean(document.querySelector(${viewSelector})) && !document.querySelector('main')?.textContent?.includes('Cargando editor')`
+        `document.readyState === 'complete' && location.hash === '#${view}' && document.querySelector('[role="status"]')?.textContent?.includes('ready') && Boolean(document.querySelector(${viewSelector})) && !document.querySelector('main')?.textContent?.includes('Loading editor')`
       );
       if (view === 'three')
         await waitFor(socket, "document.querySelectorAll('canvas').length === 1");

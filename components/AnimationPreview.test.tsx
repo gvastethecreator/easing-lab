@@ -13,7 +13,7 @@ describe('AnimationPreview', () => {
     vi.clearAllMocks();
   });
 
-  it('mantiene un snapshot estable en su render inicial', () => {
+  it('keeps a stable snapshot on initial render', () => {
     const { asFragment } = render(
       <AnimationPreview
         ease="power1.out"
@@ -27,7 +27,7 @@ describe('AnimationPreview', () => {
     expect(asFragment()).toMatchSnapshot();
   });
 
-  it('cambia de modo de preview y oculta el control de trails fuera de Move', () => {
+  it('changes preview mode and hides trails outside Move', () => {
     render(
       <AnimationPreview
         ease="power1.out"

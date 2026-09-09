@@ -28,7 +28,7 @@ const ScrubbableInputHost: React.FC<{
 };
 
 describe('ScrubbableInput', () => {
-  it('arrastra y respeta clamp min/max', () => {
+  it('drags while respecting minimum and maximum clamps', () => {
     const onChangeSpy = vi.fn();
 
     render(<ScrubbableInputHost onChangeSpy={onChangeSpy} />);
@@ -50,7 +50,7 @@ describe('ScrubbableInput', () => {
     expect(document.body.style.userSelect).toBe('');
   });
 
-  it('edición manual clampa el valor al perder foco', () => {
+  it('clamps manual input when focus leaves the field', () => {
     render(<ScrubbableInputHost initialValue={0.2} min={0} max={1} />);
 
     const input = screen.getByRole('spinbutton');
@@ -62,7 +62,7 @@ describe('ScrubbableInput', () => {
     expect(input).toHaveValue(1);
   });
 
-  it('ignora entrada no numérica durante onChange', () => {
+  it('ignores non-numeric input during onChange', () => {
     const onChangeSpy = vi.fn();
 
     render(<ScrubbableInputHost onChangeSpy={onChangeSpy} />);

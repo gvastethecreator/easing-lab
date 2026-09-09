@@ -6,7 +6,7 @@ const root = process.cwd();
 const dist = resolve(root, 'dist');
 
 if (!existsSync(dist)) {
-  throw new Error('No existe dist/. Ejecuta `pnpm run build` antes de medir.');
+  throw new Error('dist/ is missing. Run `pnpm run build` before measuring.');
 }
 
 const walk = (directory) =>
@@ -84,33 +84,29 @@ const formatTable = (headers, rows, alignments) => {
   return [header, separator, ...body].join('\n');
 };
 const summaryTable = formatTable(
-  ['Métrica', 'Resultado', 'Presupuesto'],
+  ['Metric', 'Result', 'Budget'],
   [
-    ['JavaScript inicial', kb(metrics.totals.initialJs), kb(budgets.initialJsMaxBytes)],
-    [
-      'Asset diferido más grande',
-      kb(largestAsset?.size ?? 0),
-      kb(budgets.largestLazyAssetMaxBytes),
-    ],
-    ['Transferencia gzip total', kb(metrics.totals.gzip), 'Informativo'],
-    ['Transferencia Brotli total', kb(metrics.totals.brotli), 'Informativo'],
+    ['Initial JavaScript', kb(metrics.totals.initialJs), kb(budgets.initialJsMaxBytes)],
+    ['Largest deferred asset', kb(largestAsset?.size ?? 0), kb(budgets.largestLazyAssetMaxBytes)],
+    ['Total gzip transfer', kb(metrics.totals.gzip), 'Informational'],
+    ['Total Brotli transfer', kb(metrics.totals.brotli), 'Informational'],
   ],
   ['left', 'right', 'right']
 );
 const assetTable = formatTable(
-  ['Archivo', 'Crudo', 'Gzip', 'Brotli'],
+  ['File', 'Raw', 'Gzip', 'Brotli'],
   assets.map((asset) => [`\`${asset.file}\``, kb(asset.size), kb(asset.gzip), kb(asset.brotli)]),
   ['left', 'right', 'right', 'right']
 );
-const markdown = `# Métricas del bundle
+const markdown = `# Bundle metrics
 
-Generado: **${metrics.generatedAt}**
+Generated: **${metrics.generatedAt}**
 
 ${summaryTable}
 
-Los motores se cargan bajo demanda. El total incluye GSAP, Motion, Anime.js y Three.js aunque una visita normal solo carga el motor elegido.
+Engines load on demand. Totals include GSAP, Motion, Anime.js, and Three.js even though a normal visit only loads the selected engine.
 
-## Archivos
+## Files
 
 ${assetTable}
 `;
@@ -118,7 +114,7 @@ ${assetTable}
 mkdirSync(resolve(root, 'logs'), { recursive: true });
 mkdirSync(resolve(root, 'docs'), { recursive: true });
 writeFileSync(resolve(root, 'logs/metrics.json'), `${JSON.stringify(metrics, null, 2)}\n`);
-writeFileSync(resolve(root, 'docs/METRICAS.md'), markdown);
+writeFileSync(resolve(root, 'docs/metrics.md'), markdown);
 
-console.log(`JS inicial: ${kb(initialJs)}; asset mayor: ${kb(largestAsset?.size ?? 0)}`);
+console.log(`Initial JS: ${kb(initialJs)}; largest asset: ${kb(largestAsset?.size ?? 0)}`);
 if (Object.values(metrics.checks).includes(false)) process.exitCode = 1;

@@ -47,7 +47,12 @@ export const EditorLayout: React.FC<EditorLayoutProps> = ({
 
           {/* Code Copy Section */}
           {codeString && onCopyCode && (
-            <div className="relative group cursor-pointer" onClick={onCopyCode}>
+            <button
+              type="button"
+              aria-label="Copy easing code"
+              className="relative group w-full cursor-pointer rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary"
+              onClick={onCopyCode}
+            >
               <div className="absolute inset-0 bg-accent-primary/5 opacity-0 group-hover:opacity-100 rounded-lg transition-opacity pointer-events-none"></div>
               <div className="flex items-center justify-between w-full text-xs font-mono text-text-secondary py-2.5 px-3 border border-border-subtle rounded-lg bg-surface-2/50 group-hover:border-accent-primary/30 transition-colors">
                 <span className="truncate mr-2">{codeString}</span>
@@ -60,7 +65,7 @@ export const EditorLayout: React.FC<EditorLayoutProps> = ({
                   <CopyIcon />
                 </div>
               </div>
-            </div>
+            </button>
           )}
 
           {/* Preview Section */}

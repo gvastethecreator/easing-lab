@@ -69,11 +69,13 @@ describe('CurveEditor', () => {
     vi.clearAllMocks();
   });
 
-  it('aplica presets y sincroniza el estado con el padre', () => {
+  it('applies presets and synchronizes state with the parent', () => {
     const onP1Change = vi.fn();
     const onP2Change = vi.fn();
 
     render(<TestHost onP1Change={onP1Change} onP2Change={onP2Change} />);
+
+    expect(screen.getByRole('button', { name: /copy easing code/i })).toBeVisible();
 
     onP1Change.mockClear();
     onP2Change.mockClear();
@@ -83,7 +85,7 @@ describe('CurveEditor', () => {
     expect(onP1Change).toHaveBeenLastCalledWith({ x: 0, y: 0 });
     expect(onP2Change).toHaveBeenLastCalledWith({ x: 0.58, y: 1 });
   });
-  it('permite ajustar un handle con teclado', () => {
+  it('adjusts a handle with the keyboard', () => {
     const onP1Change = vi.fn();
     const onP2Change = vi.fn();
 

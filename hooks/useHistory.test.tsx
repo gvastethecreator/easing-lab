@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { useHistory } from './useHistory';
 
 describe('useHistory', () => {
-  it('registra cambios confirmados y permite undo/redo', () => {
+  it('records committed changes and supports undo and redo', () => {
     const { result } = renderHook(() => useHistory({ value: 1 }));
 
     act(() => {
@@ -29,7 +29,7 @@ describe('useHistory', () => {
     expect(result.current.state).toEqual({ value: 3 });
   });
 
-  it('no agrega historial en cambios transitorios', () => {
+  it('does not add transient changes to history', () => {
     const { result } = renderHook(() => useHistory({ value: 1 }));
 
     act(() => {
@@ -41,7 +41,7 @@ describe('useHistory', () => {
     expect(result.current.canUndo).toBe(false);
   });
 
-  it('ignora estados equivalentes y respeta el límite de historial', () => {
+  it('ignores equivalent states and respects the history limit', () => {
     const { result } = renderHook(() => useHistory({ value: 0 }, 2));
 
     act(() => {

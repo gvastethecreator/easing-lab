@@ -11,7 +11,7 @@ vi.mock('./UniversalGraphCard', () => ({
 }));
 
 describe('EasingPresetBrowser', () => {
-  it('muestra las cards de curvas y permite cargar un preset', () => {
+  it('shows curve cards and loads a preset', () => {
     const onSelect = vi.fn();
 
     render(

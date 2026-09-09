@@ -36,7 +36,7 @@ type DraggableStartEvent = DraggableMouseStartEvent | DraggableTouchStartEvent;
 type DraggableMoveEvent = Pick<MouseEvent, 'clientX' | 'clientY'> | { touches: TouchListLike };
 
 /**
- * Type guard para distinguir eventos táctiles de eventos de mouse.
+ * Type guard that distinguishes touch events from mouse events.
  */
 const isTouchLikeEvent = (
   event: DraggableStartEvent | DraggableMoveEvent

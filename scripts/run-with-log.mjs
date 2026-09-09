@@ -1,16 +1,16 @@
 import { createWriteStream, existsSync, mkdirSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { delimiter, resolve } from 'node:path';
 import { spawn } from 'node:child_process';
 
 const [logName, command, ...args] = process.argv.slice(2);
 
 if (!logName || !command) {
-  console.error('Uso: node scripts/run-with-log.mjs <log> <comando> [...args]');
+  console.error('Usage: node scripts/run-with-log.mjs <log> <command> [...args]');
   process.exit(1);
 }
 
 if (!/^[a-z0-9-]+$/i.test(logName)) {
-  console.error(`Nombre de log inválido: ${logName}`);
+  console.error(`Invalid log name: ${logName}`);
   process.exit(1);
 }
 
@@ -27,7 +27,7 @@ log.write(heading);
 
 const env = {
   ...process.env,
-  PATH: `${resolve(process.cwd(), 'node_modules', '.bin')};${process.env.PATH || ''}`,
+  PATH: `${resolve(process.cwd(), 'node_modules', '.bin')}${delimiter}${process.env.PATH || ''}`,
 };
 
 const commandEntrypoints = {
@@ -40,7 +40,7 @@ const commandEntrypoints = {
 
 const entrypoint = command === 'node' ? null : commandEntrypoints[command];
 if (command !== 'node' && (!entrypoint || !existsSync(resolve(process.cwd(), entrypoint)))) {
-  console.error(`Comando no permitido o no instalado: ${command}`);
+  console.error(`Command is not allowed or installed: ${command}`);
   log.end();
   process.exit(1);
 }

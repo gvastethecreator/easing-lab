@@ -427,13 +427,7 @@ export const MultiPointCurveEditor: React.FC<MultiPointCurveEditorProps> = ({
   );
 
   const canvas = (
-    <div
-      className="relative aspect-square w-full max-w-70"
-      onClick={(e) => {
-        e.stopPropagation();
-        setSelectedPointIndex(null);
-      }}
-    >
+    <div className="relative aspect-square w-full max-w-70">
       <svg
         ref={svgRef}
         viewBox={`-40 -80 ${VIEW_BOX_SIZE + 80} ${VIEW_BOX_SIZE + 160}`}

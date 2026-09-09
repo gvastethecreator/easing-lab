@@ -48,7 +48,7 @@ describe.each([
   ['animejs', 'Anime.js'],
   ['three', 'Three.js'],
 ] as const)('EngineView %s', (engine, label) => {
-  it('muestra integración, código y cards de curvas', () => {
+  it('shows integration guidance, code, and curve cards', () => {
     const { setP1, setP2 } = renderEngine(engine);
 
     expect(screen.getByRole('heading', { name: label })).toBeInTheDocument();

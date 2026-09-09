@@ -57,25 +57,12 @@ export const UniversalGraphCard: React.FC<UniversalGraphCardProps> = React.memo(
       []
     );
 
-    useEffect(() => {
-      // Initial Setup
-      if (markerRef.current && pathRef.current) {
-        gsap.set(markerRef.current, {
-          motionPath: {
-            ...createMotionPath(pathRef.current),
-            end: 0,
-          },
-        });
-      }
-
-      if (tooltipRef.current) {
-        gsap.set(tooltipRef.current, { autoAlpha: 0, y: 10, scale: 0.95 });
-      }
-
-      return () => {
-        if (ctxRef.current) ctxRef.current.revert();
-      };
-    }, [pathData]);
+    useEffect(
+      () => () => {
+        ctxRef.current?.revert();
+      },
+      []
+    );
 
     const handleMouseEnter = () => {
       if (ctxRef.current) ctxRef.current.revert();
@@ -219,6 +206,8 @@ export const UniversalGraphCard: React.FC<UniversalGraphCardProps> = React.memo(
 
               <circle
                 ref={markerRef}
+                cx="0"
+                cy={GRAPH_CARD_VIEWBOX_SIZE}
                 r="18"
                 fill="currentColor"
                 stroke="var(--surface-1)"
@@ -260,7 +249,7 @@ export const UniversalGraphCard: React.FC<UniversalGraphCardProps> = React.memo(
           {description && (
             <div
               ref={tooltipRef}
-              className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-40 p-3 text-center text-xs leading-relaxed text-surface-1 bg-text-primary backdrop-blur rounded-lg shadow-xl pointer-events-none z-10 origin-bottom"
+              className="absolute bottom-full left-1/2 mb-3 w-40 -translate-x-1/2 translate-y-2 scale-95 p-3 text-center text-xs leading-relaxed text-surface-1 opacity-0 bg-text-primary backdrop-blur rounded-lg shadow-xl pointer-events-none z-10 origin-bottom"
             >
               {description}
               <div className="absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-x-4 border-x-transparent border-t-4 border-t-text-primary"></div>

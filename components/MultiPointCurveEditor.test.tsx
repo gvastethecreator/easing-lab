@@ -43,7 +43,7 @@ describe('MultiPointCurveEditor', () => {
     vi.clearAllMocks();
   });
 
-  it('añade un punto nuevo en el mayor hueco disponible', () => {
+  it('adds a new point in the largest available gap', () => {
     const onPointsChange = vi.fn();
 
     render(<TestHost onPointsChange={onPointsChange} />);
@@ -56,7 +56,7 @@ describe('MultiPointCurveEditor', () => {
     expect(lastPoints[1]).toMatchObject({ x: 0.5, y: 0.5 });
   });
 
-  it('permite seleccionar y eliminar un punto intermedio', () => {
+  it('selects and removes an intermediate point', () => {
     const onPointsChange = vi.fn();
 
     render(<TestHost onPointsChange={onPointsChange} />);
