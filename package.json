@@ -34,7 +34,7 @@
     "verify": "node scripts/verify.mjs"
   },
   "dependencies": {
-    "animejs": "4.5.0",
+    "animejs": "5.0.0",
     "gsap": "^3.15.0",
     "motion": "13.0.0",
     "react": "^19.2.8",
